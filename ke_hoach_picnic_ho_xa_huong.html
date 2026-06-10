@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Picnic Hồ Xạ Hương · 13.06.2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d9488; --teal-d:#0f766e; --emerald:#10b981; --sky:#0ea5e9;
+  --sun:#f59e0b; --coral:#f43f5e; --violet:#8b5cf6;
+  --ink:#0f172a; --slate:#475569; --muted:#94a3b8;
+  --bg:#f8fafc; --card:#ffffff;
+  --shadow-sm:0 2px 8px rgba(15,23,42,.06);
+  --shadow-md:0 8px 30px rgba(15,23,42,.1);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.15);
+  --r:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:#99f6e4}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 24px 120px;overflow:hidden;
+ background:radial-gradient(1200px 600px at 80% -10%,#a7f3d0 0%,transparent 60%),
+            radial-gradient(900px 500px at 10% 110%,#bae6fd 0%,transparent 55%),
+            radial-gradient(700px 400px at 95% 90%,#fde68a 0%,transparent 60%),
+            linear-gradient(165deg,#042f2e 0%,#0f766e 45%,#0d9488 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:drift 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#2dd4bf;top:-120px;left:-100px}
+.b2{width:360px;height:360px;background:#38bdf8;bottom:-100px;right:-80px;animation-delay:-5s}
+.b3{width:280px;height:280px;background:#fbbf24;top:35%;right:12%;opacity:.3;animation-delay:-9s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+.hero-tag{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(12px);color:#ccfbf1;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;animation:rise 1s .1s both}
+.hero h1{position:relative;z-index:2;color:#fff;font-size:clamp(2.4rem,6.5vw,4.8rem);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:26px 0 10px;animation:rise 1s .25s both}
+.hero h1 .grad{background:linear-gradient(90deg,#5eead4,#7dd3fc,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{position:relative;z-index:2;color:rgba(255,255,255,.78);font-size:clamp(1rem,2vw,1.2rem);font-weight:300;max-width:640px;animation:rise 1s .4s both}
+.hero-stats{position:relative;z-index:2;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:44px;animation:rise 1s .55s both}
+.hstat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(14px);border-radius:18px;padding:16px 26px;color:#fff;min-width:130px;transition:.3s}
+.hstat:hover{background:rgba(255,255,255,.18);transform:translateY(-4px)}
+.hstat .v{font-size:1.45rem;font-weight:800}
+.hstat .l{font-size:.74rem;font-weight:500;color:rgba(255,255,255,.65);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);z-index:2;color:rgba(255,255,255,.6);font-size:1.4rem;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+.hero-wave{position:absolute;bottom:-2px;left:0;width:100%;z-index:3}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:14px;z-index:100;display:flex;justify-content:center;padding:0 16px;margin-top:-34px}
+.nav-pill{display:flex;gap:4px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px;box-shadow:var(--shadow-md);overflow-x:auto;max-width:100%}
+.tab{border:none;cursor:pointer;white-space:nowrap;padding:11px 20px;border-radius:999px;font-family:inherit;font-size:.88rem;font-weight:600;background:transparent;color:var(--slate);transition:.3s}
+.tab:hover{color:var(--teal-d);background:#f0fdfa}
+.tab.active{background:linear-gradient(120deg,var(--teal),var(--emerald));color:#fff;box-shadow:0 4px 14px rgba(13,148,136,.4)}
+
+main{max-width:1140px;margin:0 auto;padding:64px 24px 80px}
+section{display:none}
+section.show{display:block;animation:fadeUp .55s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.lead{color:var(--slate);font-weight:300;max-width:680px;margin-bottom:34px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== CARDS ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:var(--shadow-sm);border:1px solid #f1f5f9;transition:.35s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.card .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px}
+.card b.t{display:block;font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.card .v{font-size:.95rem;line-height:1.55;color:var(--ink);font-weight:400}
+.alert{margin-top:22px;border-radius:var(--r);padding:24px 28px;background:linear-gradient(120deg,#fff1f2,#fff7ed);border:1px solid #fecdd3;display:flex;gap:16px;align-items:flex-start}
+.alert .em{font-size:1.6rem}
+.alert b{color:#be123c}
+.alert p{font-size:.92rem;color:var(--slate);margin-top:4px;line-height:1.6}
+
+/* ===== MEMBERS ===== */
+.note-rebalance{margin:26px 0 22px;border-radius:var(--r);padding:22px 26px;background:linear-gradient(120deg,#ecfdf5,#eff6ff);border:1.5px dashed var(--teal);font-size:.92rem;line-height:1.65;color:var(--slate)}
+.note-rebalance b{color:var(--teal-d)}
+.members{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+.member{position:relative;border-radius:var(--r);padding:26px 22px;color:#fff;overflow:hidden;transition:.35s;box-shadow:var(--shadow-sm)}
+.member::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.14);top:-60px;right:-50px;transition:.4s}
+.member:hover{transform:translateY(-6px) scale(1.015);box-shadow:var(--shadow-lg)}
+.member:hover::after{transform:scale(1.4)}
+.member .avatar{font-size:2rem}
+.member h4{margin:10px 0 8px;font-size:1.02rem;font-weight:700}
+.member p{font-size:.83rem;line-height:1.6;color:rgba(255,255,255,.88);font-weight:300}
+.member .load{margin-top:14px;font-size:.72rem;font-weight:600;background:rgba(255,255,255,.22);border-radius:999px;padding:5px 12px;display:inline-block;backdrop-filter:blur(4px)}
+.m1{background:linear-gradient(140deg,#0369a1,#6366f1)}.m2{background:linear-gradient(140deg,#ea580c,#f43f5e)}
+.m3{background:linear-gradient(140deg,#0d9488,#22c55e)}.m4{background:linear-gradient(140deg,#7c3aed,#db2777)}
+.m5{background:linear-gradient(140deg,#d97706,#dc2626)}
+
+/* ===== TIMELINE ===== */
+.tl-banner{border-radius:var(--r);padding:20px 26px;background:linear-gradient(120deg,#fffbeb,#ecfeff);border:1px solid #fde68a;font-size:.92rem;color:var(--slate);margin-bottom:34px}
+.timeline{position:relative;padding-left:36px}
+.timeline::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(#f59e0b,#0d9488,#8b5cf6)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-item::before{content:'';position:absolute;left:-32px;top:24px;width:15px;height:15px;border-radius:50%;background:#fff;border:4px solid var(--teal);transition:.3s;box-shadow:0 0 0 4px #f8fafc}
+.tl-item:hover::before{transform:scale(1.35);border-color:var(--coral)}
+.tl-card{background:var(--card);border-radius:16px;padding:18px 24px;box-shadow:var(--shadow-sm);border:1px solid #f1f5f9;transition:.3s}
+.tl-card:hover{transform:translateX(8px);box-shadow:var(--shadow-md)}
+.tl-time{display:inline-block;font-weight:800;font-size:.8rem;color:var(--teal-d);background:#ccfbf1;border-radius:8px;padding:3px 10px;letter-spacing:.03em}
+.tl-card h4{margin:8px 0 4px;font-size:1rem;font-weight:700}
+.tl-card small{color:var(--slate);line-height:1.55;display:block;font-weight:300}
+.who{display:inline-block;margin-top:10px;font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:999px;background:#e0f2fe;color:#0369a1}
+
+/* ===== BUDGET ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:34px}
+.stat{border-radius:var(--r);padding:26px 22px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-sm);transition:.35s}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow-md)}
+.stat::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.13);bottom:-50px;right:-40px}
+.stat .num{font-size:1.6rem;font-weight:900;letter-spacing:-.02em}
+.stat .lbl{font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.tbl-wrap{border-radius:var(--r);overflow:auto;box-shadow:var(--shadow-sm);border:1px solid #f1f5f9}
+table{width:100%;border-collapse:collapse;background:#fff;min-width:640px}
+th{background:linear-gradient(120deg,#0f766e,#0ea5e9);color:#fff;padding:14px 16px;text-align:left;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+td{padding:12px 16px;border-bottom:1px solid #f8fafc;font-size:.9rem}
+tbody tr{transition:.2s}
+tbody tr:hover td{background:#f0fdfa}
+.cat td{background:#fefce8;font-weight:800;color:#92400e;font-size:.84rem;letter-spacing:.05em}
+.subtotal td{font-weight:700;color:var(--teal-d);background:#ecfdf5}
+.total-row td{background:linear-gradient(120deg,#0f766e,#0284c7);color:#fff;font-weight:800;font-size:.95rem}
+.money{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pay-note{margin-top:22px;border-radius:var(--r);padding:22px 26px;background:linear-gradient(120deg,#eff6ff,#ecfdf5);border:1px solid #bfdbfe;font-size:.92rem;color:var(--slate)}
+
+/* ===== CHECKLIST ===== */
+.progress-shell{position:sticky;top:84px;z-index:40;background:rgba(248,250,252,.9);backdrop-filter:blur(10px);padding:10px 0 14px;margin-bottom:18px}
+.progress-wrap{background:#e2e8f0;border-radius:999px;height:20px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.08)}
+.progress-bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#22c55e,#0d9488);transition:width .5s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:flex-end;color:#fff;font-size:.68rem;font-weight:800;padding-right:10px}
+.chk-group h3{margin:30px 0 14px;font-size:1rem;font-weight:800;color:var(--teal-d);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.chk-group h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#99f6e4,transparent)}
+.chk{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:13px 18px;margin-bottom:9px;cursor:pointer;box-shadow:var(--shadow-sm);transition:.25s;border:1.5px solid transparent;user-select:none}
+.chk:hover{transform:translateX(5px);border-color:#99f6e4}
+.chk.done{background:#f0fdf4;border-color:#86efac}
+.chk.done .txt{text-decoration:line-through;color:var(--muted)}
+.chk .box{width:25px;height:25px;min-width:25px;border-radius:8px;border:2.5px solid var(--teal);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff;transition:.25s}
+.chk.done .box{background:#22c55e;border-color:#22c55e;transform:scale(1.08)}
+.chk .txt{font-size:.92rem;font-weight:500}
+.chk small{display:block;color:var(--muted);font-size:.76rem;font-weight:300;margin-top:1px}
+.chk .meta{margin-left:auto;font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:999px;background:#fef3c7;color:#92400e;white-space:nowrap}
+.chk .meta.new{background:#ddd6fe;color:#5b21b6}
+
+/* ===== WEATHER ===== */
+.weather-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:38px}
+.wcard{background:#fff;border-radius:var(--r);padding:24px 18px;text-align:center;box-shadow:var(--shadow-sm);border:1px solid #f1f5f9;transition:.35s;position:relative}
+.wcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.wcard.star{border:2.5px solid var(--sun);background:linear-gradient(165deg,#fffbeb,#ecfeff);box-shadow:0 12px 36px rgba(245,158,11,.22)}
+.wcard .ic{font-size:2.6rem;display:inline-block;animation:bob2 4s ease-in-out infinite}
+@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.wcard .day{font-weight:800;margin:10px 0 3px;font-size:.95rem}
+.wcard .temp{color:#0369a1;font-weight:700;font-size:.9rem}
+.wcard .rain{font-size:.78rem;color:var(--muted);margin-top:2px}
+.wcard .note{font-size:.76rem;margin-top:10px;color:var(--slate);line-height:1.45;font-weight:300}
+.go-tag{position:absolute;top:-13px;right:-9px;background:linear-gradient(120deg,#f43f5e,#fb923c);color:#fff;font-size:.66rem;font-weight:800;letter-spacing:.06em;padding:5px 13px;border-radius:999px;transform:rotate(7deg);box-shadow:0 4px 12px rgba(244,63,94,.45)}
+.scenario{border-radius:16px;padding:18px 24px;margin-bottom:12px;transition:.3s;box-shadow:var(--shadow-sm);font-size:.92rem;line-height:1.6}
+.scenario:hover{transform:translateX(7px);box-shadow:var(--shadow-md)}
+.sA{background:linear-gradient(120deg,#dcfce7,#f0fdf4);border-left:5px solid #22c55e;color:#14532d}
+.sB{background:linear-gradient(120deg,#e0f2fe,#f0f9ff);border-left:5px solid #0ea5e9;color:#0c4a6e}
+.sC{background:linear-gradient(120deg,#fef3c7,#fffbeb);border-left:5px solid #f59e0b;color:#78350f}
+.sD{background:linear-gradient(120deg,#fee2e2,#fff1f2);border-left:5px solid #ef4444;color:#7f1d1d}
+.heat-tip{margin-top:20px;border-radius:var(--r);padding:22px 26px;background:#fff;border:1px solid #f1f5f9;box-shadow:var(--shadow-sm);font-size:.92rem;color:var(--slate);line-height:1.65}
+
+/* ===== RISKS ===== */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px;font-size:.8rem;color:var(--slate)}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:5px;vertical-align:-1px}
+.risk{background:#fff;border-radius:16px;padding:18px 24px;margin-bottom:12px;box-shadow:var(--shadow-sm);border:1px solid #f1f5f9;border-left:6px solid;transition:.3s}
+.risk:hover{transform:translateX(6px);box-shadow:var(--shadow-md)}
+.risk.red{border-left-color:#ef4444}.risk.yellow{border-left-color:#f59e0b}.risk.green{border-left-color:#22c55e}
+.risk-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.risk-head b{font-size:.95rem}
+.score{font-weight:800;color:#fff;border-radius:10px;padding:4px 13px;font-size:.78rem;letter-spacing:.04em}
+.red .score{background:linear-gradient(120deg,#ef4444,#f97316)}.yellow .score{background:linear-gradient(120deg,#f59e0b,#fbbf24)}.green .score{background:linear-gradient(120deg,#22c55e,#4ade80)}
+.risk details{margin-top:10px}
+.risk summary{cursor:pointer;font-size:.82rem;color:var(--teal);font-weight:600;list-style:none}
+.risk summary::before{content:'▸ ';transition:.2s}
+.risk details[open] summary::before{content:'▾ '}
+.risk p{font-size:.86rem;margin-top:8px;line-height:1.6;color:var(--slate);font-weight:300}
+.risk p b{color:var(--ink);font-weight:600}
+.principle{margin-top:22px;border-radius:var(--r);padding:24px 28px;background:linear-gradient(120deg,#042f2e,#0f766e);color:#ccfbf1;font-size:.94rem;line-height:1.65;box-shadow:var(--shadow-md)}
+.principle b{color:#fff}
+
+footer{text-align:center;padding:50px 20px;background:linear-gradient(165deg,#042f2e,#0f766e);color:#99f6e4;margin-top:30px}
+footer .big{font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:6px}
+footer .sm{font-size:.8rem;font-weight:300;opacity:.7}
+@media(max-width:640px){.hero{min-height:80vh;padding-bottom:100px}.hero-stats{gap:10px}.hstat{padding:12px 18px;min-width:100px}main{padding:44px 16px 60px}}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <span class="hero-tag">⛺ Weekend Escape · Tam Đảo</span>
+  <h1>Picnic <span class="grad">Hồ Xạ Hương</span></h1>
+  <p class="sub">Thứ Bảy, 13.06.2026 — một ngày trốn phố lên rừng: 5 người, 3 xe máy, 70km, bữa nướng ven hồ giữa rừng thông chân núi Tam Đảo.</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="v">06:00→18:00</div><div class="l">Thời gian</div></div>
+    <div class="hstat"><div class="v">~70 km</div><div class="l">Từ Hà Nội</div></div>
+    <div class="hstat"><div class="v" id="heroMoney">0đ</div><div class="l">Mỗi người</div></div>
+    <div class="hstat"><div class="v">0đ</div><div class="l">Vé vào cửa</div></div>
+  </div>
+  <div class="scroll-hint">▾</div>
+  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#f8fafc" d="M0,46 C300,96 760,0 1100,42 C1280,64 1390,50 1440,40 L1440,80 L0,80 Z"/></svg>
+</div>
+
+<!-- ================= NAV ================= -->
+<nav><div class="nav-pill">
+  <button class="tab active" data-t="s1">🗺️ Tổng quan</button>
+  <button class="tab" data-t="s2">⏰ Lịch trình</button>
+  <button class="tab" data-t="s3">💰 Chi phí</button>
+  <button class="tab" data-t="s4">🎒 Checklist</button>
+  <button class="tab" data-t="s5">🌤️ Thời tiết</button>
+  <button class="tab" data-t="s6">⚠️ Rủi ro</button>
+</div></nav>
+
+<main>
+<!-- ============ TỔNG QUAN ============ -->
+<section id="s1" class="show">
+  <p class="kicker">Sheet 1 · Tổng quan</p>
+  <h2>Thông tin chuyến đi</h2>
+  <p class="lead">Mọi thứ cần biết trước khi nổ máy — địa điểm, cung đường, đội hình và những lưu ý sống còn.</p>
+  <div class="grid">
+    <div class="card reveal"><div class="ic" style="background:#ccfbf1">📍</div><b class="t">Địa điểm</b><div class="v">Hồ Xạ Hương, xã Minh Quang, Tam Đảo, Vĩnh Phúc — chân núi Tam Đảo</div></div>
+    <div class="card reveal"><div class="ic" style="background:#e0f2fe">🛣️</div><b class="t">Cung đường</b><div class="v">HN → cầu Thăng Long → QL2/CT05 → Vĩnh Yên → Hợp Châu → Minh Quang → hồ</div></div>
+    <div class="card reveal"><div class="ic" style="background:#fef3c7">🛵</div><b class="t">Đội hình</b><div class="v">5 người / 3 xe máy — 2 xe đèo 2, 1 xe đèo 1 chở đồ</div></div>
+    <div class="card reveal"><div class="ic" style="background:#fce7f3">🎟️</div><b class="t">Chi phí vào cửa</b><div class="v">Miễn phí (hồ tự nhiên) · gửi xe nhà dân ~10k/xe</div></div>
+    <div class="card reveal"><div class="ic" style="background:#ede9fe">📶</div><b class="t">Sóng điện thoại</b><div class="v">Khu hồ sóng yếu, chập chờn → tải bản đồ offline trước khi đi</div></div>
+    <div class="card reveal"><div class="ic" style="background:#ffedd5">🌡️</div><b class="t">Thời tiết 13/6</b><div class="v">24,8–33,5°C · có lúc mưa nhẹ (~59%) · nắng nóng buổi trưa</div></div>
+  </div>
+  <div class="alert reveal"><span class="em">🚨</span><div><b>Lưu ý sống còn</b><p>Hồ sâu — <b>tuyệt đối KHÔNG tắm/bơi</b>. Mang 100% rác về. Cẩn thận lửa than khi nướng.<br>Khẩn cấp: Cứu thương <b>115</b> · CSGT <b>113</b> · Cứu hộ cứu nạn <b>112</b></p></div></div>
+
+  <div style="margin-top:56px">
+    <p class="kicker">Phân công nhiệm vụ</p>
+    <h2>Đội hình 5 người <span style="font-size:.7rem;background:#dcfce7;color:#166534;padding:5px 14px;border-radius:999px;vertical-align:middle;letter-spacing:.04em">✦ ĐÃ CÂN BẰNG LẠI</span></h2>
+  </div>
+  <div class="note-rebalance reveal">⚖️ <b>Điều chỉnh phân công:</b> bản cũ TV5 ôm tới <b>8 mục đồ + 4 đầu rủi ro</b> trong khi TV2/TV3 chỉ có 3 mục. Đã chuyển: loa, pin dự phòng, board game, đèn pin → <b>TV3</b> · giấy ướt + rủi ro ngộ độc thực phẩm → <b>TV2</b> · bộ vá xe + rủi ro hỏng xe → <b>TV4</b>. TV5 giờ tập trung đúng chuyên môn: y tế – chống nắng – quản trò.</div>
+  <div class="members">
+    <div class="member m1 reveal"><div class="avatar">🧭</div><h4>TV1 · Trưởng nhóm</h4><p>Chốt lịch trình, dẫn đoàn, giữ quỹ chung, quyết định khi phát sinh. Rủi ro phụ trách: đuối nước, mưa giông, lạc đường.</p><span class="load">⚖️ Vai trò điều phối</span></div>
+    <div class="member m2 reveal"><div class="avatar">🍗</div><h4>TV2 · Đồ ăn</h4><p>Mua & bảo quản đồ tươi (gà, thịt, rau, hoa quả) + gia vị, giấy ướt — mua sáng 13/6. Theo dõi an toàn thực phẩm.</p><span class="load">🎒 4 mục đồ · 1 rủi ro</span></div>
+    <div class="member m3 reveal"><div class="avatar">🧃</div><h4>TV3 · Đồ uống & giải trí</h4><p>Nước, đá, snack, thùng giữ nhiệt + loa bluetooth, pin dự phòng, board game, đèn pin — xong trước tối 12/6.</p><span class="load">🎒 6 mục đồ</span></div>
+    <div class="member m4 reveal"><div class="avatar">🔥</div><h4>TV4 · Dụng cụ & xe</h4><p>Bạt, vỉ nướng, than, dao thớt, đồ giấy, túi rác + bộ vá xe, bơm mini. An toàn bếp than & sự cố xe.</p><span class="load">🎒 6 mục đồ · 3 rủi ro</span></div>
+    <div class="member m5 reveal"><div class="avatar">⛑️</div><h4>TV5 · Y tế & quản trò</h4><p>Túi y tế, kem chống nắng, xịt côn trùng, nhắc cả nhóm áo mưa + quản trò trò chơi buổi chiều.</p><span class="load">🎒 3 mục · 2 rủi ro ✅ đã giảm tải</span></div>
+  </div>
+</section>
+
+<!-- ============ LỊCH TRÌNH ============ -->
+<section id="s2">
+  <p class="kicker">Sheet 2 · Lịch trình</p>
+  <h2>Một ngày trọn vẹn, từng giờ</h2>
+  <p class="lead">Xuất phát sớm để né nắng đỉnh 33,5°C lúc 12–14h và về trước cơn giông chiều tối.</p>
+  <div class="timeline" id="timeline"></div>
+  <div class="alert reveal"><span class="em">🤝</span><div><b>Nguyên tắc đi đoàn</b><p>Không tách đoàn, dừng chờ nhau tại các ngã rẽ. Lạc nhau → quay về điểm dừng gần nhất đã hẹn. Mỗi xe lưu SĐT cả nhóm.</p></div></div>
+</section>
+
+<!-- ============ CHI PHÍ ============ -->
+<section id="s3">
+  <p class="kicker">Sheet 3 · Ngân sách</p>
+  <h2>Dự trù chi phí</h2>
+  <p class="lead">Đơn giá tham khảo thị trường Hà Nội 06/2026 — tổng tự tính, đã gồm 10% dự phòng phát sinh.</p>
+  <div class="stats">
+    <div class="stat reveal" style="background:linear-gradient(140deg,#0d9488,#22c55e)"><div class="num count" data-v="948000">0</div><div class="lbl">Tổng dự kiến</div></div>
+    <div class="stat reveal" style="background:linear-gradient(140deg,#f59e0b,#f43f5e)"><div class="num count" data-v="94800" data-pre="+">0</div><div class="lbl">Dự phòng 10%</div></div>
+    <div class="stat reveal" style="background:linear-gradient(140deg,#0ea5e9,#6366f1)"><div class="num count" data-v="1042800">0</div><div class="lbl">Tổng cộng</div></div>
+    <div class="stat reveal" style="background:linear-gradient(140deg,#8b5cf6,#db2777)"><div class="num count" data-v="208560">0</div><div class="lbl">Chia đầu người · 5</div></div>
+  </div>
+  <div class="tbl-wrap reveal"><table id="budget"></table></div>
+  <div class="pay-note reveal">💳 <b>Cách thu quỹ:</b> mỗi người nộp trước <b>220.000đ</b> cho TV1 vào tối 11/6 → thừa trả lại khi quyết toán cuối ngày 13/6.</div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="s4">
+  <p class="kicker">Sheet 4 · Checklist</p>
+  <h2>Đồ mang theo</h2>
+  <p class="lead">Bấm từng dòng để tick ✓ — đóng đồ tối 12/6, kiểm tra lại sáng 13/6 trước khi xuất phát. Nhãn tím là mục vừa được chuyển người phụ trách.</p>
+  <div class="progress-shell"><div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div></div>
+  <div id="checklist"></div>
+</section>
+
+<!-- ============ THỜI TIẾT ============ -->
+<section id="s5">
+  <p class="kicker">Sheet 5 · Thời tiết</p>
+  <h2>Dự báo & kịch bản ứng phó</h2>
+  <p class="lead">Nguồn: thoitiet.vn, cập nhật 10/06/2026. Kiểm tra lại dự báo tối 11/6 và sáng 13/6 trước khi chốt.</p>
+  <div class="weather-row">
+    <div class="wcard reveal"><div class="ic">☁️</div><div class="day">T5 · 11/06</div><div class="temp">20,7–26,1°C</div><div class="rain">🌧️ 68%</div><div class="note">Chốt phương án + thu quỹ</div></div>
+    <div class="wcard reveal"><div class="ic">⛅</div><div class="day">T6 · 12/06</div><div class="temp">21,4–31,5°C</div><div class="rain">🌧️ 66%</div><div class="note">Mua đồ khô, đóng đồ, sạc pin, kiểm tra xe</div></div>
+    <div class="wcard star reveal"><span class="go-tag">ĐI ĐƯỢC!</span><div class="ic">🌦️</div><div class="day">T7 · 13/06 ★</div><div class="temp">24,8–33,5°C</div><div class="rain">🌧️ 59% · mưa nhẹ, nắng trưa</div><div class="note">Đi sớm, ăn trưa sớm, về trước 18h tránh giông</div></div>
+    <div class="wcard reveal"><div class="ic">☁️</div><div class="day">CN · 14/06</div><div class="temp">26,6–33,8°C</div><div class="rain">🌧️ 77%</div><div class="note">Dự phòng nếu 13/6 mưa to</div></div>
+    <div class="wcard reveal"><div class="ic">🌧️</div><div class="day">T2 · 15/06</div><div class="temp">26–31,2°C</div><div class="rain">🌧️ 81%</div><div class="note">Không phù hợp</div></div>
+  </div>
+  <h2 style="font-size:1.3rem;margin-bottom:16px">🎬 Bốn kịch bản — ai quyết, lúc nào</h2>
+  <div class="scenario sA reveal"><b>A · Đẹp trời</b> — không mưa/mưa nhẹ &lt;30' → <b>ĐI bình thường</b>. Chốt 05:00 sáng 13/6, theo đúng lịch trình.</div>
+  <div class="scenario sB reveal"><b>B · Mưa nhẹ rải rác</b> — không giông → <b>VẪN ĐI</b>: áo mưa khi chạy xe, căng tăng che bạt, lùi giờ nướng chờ tạnh.</div>
+  <div class="scenario sC reveal"><b>C · Mưa to/giông từ sáng</b> → <b>HOÃN</b> sang CN 14/6 hoặc T7 tuần sau. TV1 chốt & báo nhóm tối 12/6 lúc 21:00 — đồ tươi chưa mua nên không thiệt hại.</div>
+  <div class="scenario sD reveal"><b>D · Giông khi đang ở hồ</b> → <b>RÚT NGAY</b>: thu đồ trong 15 phút, tránh xa mặt nước & cây cao, trú nhà dân, tạnh hẳn mới chạy xe.</div>
+  <div class="heat-tip reveal">🥵 <b>Chống nắng nóng 33°C:</b> uống nước đều 15–20 phút/lần · ưu tiên bóng râm khung 11h–14h · bôi kem chống nắng lại mỗi 2h · oresol dự phòng say nắng luôn trong túi y tế.</div>
+</section>
+
+<!-- ============ RỦI RO ============ -->
+<section id="s6">
+  <p class="kicker">Sheet 6 · Quản trị rủi ro</p>
+  <h2>Ma trận rủi ro</h2>
+  <p class="lead">Điểm = Khả năng × Tác động (thang 1–5), xếp từ cao xuống thấp. Bấm từng thẻ để xem cách phòng ngừa & ứng phó.</p>
+  <div class="legend">
+    <span><span class="dot" style="background:#ef4444"></span>≥12 · rủi ro cao</span>
+    <span><span class="dot" style="background:#f59e0b"></span>6–11 · trung bình</span>
+    <span><span class="dot" style="background:#22c55e"></span>&lt;6 · thấp</span>
+  </div>
+  <div id="risks"></div>
+  <div class="principle reveal">🛡️ <b>Nguyên tắc chung: an toàn &gt; lịch trình.</b> Bất kỳ thành viên nào thấy không ổn đều có quyền đề nghị dừng hoặc rút. TV1 là người quyết định cuối cùng.</div>
+</section>
+</main>
+
+<footer>
+  <div class="big">🌿 Vui hết mình — về an toàn — không để lại gì ngoài dấu chân</div>
+  <div class="sm">Picnic Hồ Xạ Hương · Tam Đảo · 13.06.2026 · cập nhật phân công 10.06.2026</div>
+</footer>
+
+<script>
+// ---- Tabs ----
+const navTop=()=>document.querySelector('nav').scrollIntoView({behavior:'smooth'});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('show'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.t).classList.add('show');
+  navTop();observeReveals();
+}));
+
+// ---- Scroll reveal ----
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+function observeReveals(){document.querySelectorAll('section.show .reveal:not(.in)').forEach(el=>io.observe(el))}
+
+// ---- Counter animation ----
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+function animateCount(el){
+  const v=+el.dataset.v,pre=el.dataset.pre||'',dur=1300,t0=performance.now();
+  function step(t){const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=pre+fmt(Math.round(v*e));if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+const ioCnt=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateCount(e.target);ioCnt.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.count').forEach(el=>ioCnt.observe(el));
+// hero counter
+setTimeout(()=>{const h=document.getElementById('heroMoney');h.dataset.v=208560;animateCount(h)},700);
+
+// ---- Timeline ----
+const sched=[
+ ["05:30 – 06:00","🤝 Tập trung, kiểm tra đồ","Điểm hẹn đầu cầu Thăng Long. Đối chiếu checklist, kiểm tra xăng, lốp, phanh từng xe","Cả nhóm"],
+ ["06:00 – 07:15","🛵 Chạy xe HN → Vĩnh Yên","QL2, giữ 40–50km/h, đi theo đoàn, xe trưởng nhóm dẫn đầu","TV1 dẫn đoàn"],
+ ["07:15 – 07:45","🥖 Nghỉ · ăn sáng · đổ xăng","Đổ đầy bình tại Vĩnh Yên (cây xăng cuối to). Ăn sáng nhẹ bánh mì/phở","TV1"],
+ ["07:45 – 08:45","⛰️ Vĩnh Yên → hồ Xạ Hương","Hợp Châu → Minh Quang, đoạn cuối đường nhỏ quanh co — chạy chậm 30km/h","TV1 dẫn đoàn"],
+ ["08:45 – 09:15","⛺ Gửi xe, chọn điểm, dựng trại","Bãi cỏ ven hồ có bóng cây (bìa rừng thông), trải bạt, căng tăng che nắng","TV4"],
+ ["09:15 – 10:30","🔥 Nhóm than, sơ chế, nướng","Nhóm than xa bạt ≥3m, cuối hướng gió. Nướng gà + ba chỉ + xúc xích + rau","TV2 + TV3"],
+ ["10:30 – 12:00","🍽️ Ăn trưa picnic","Ăn sớm tránh nắng trưa. Đồ ăn chín kỹ, che đậy tránh ruồi","Cả nhóm"],
+ ["12:00 – 13:30","😴 Nghỉ trưa, trò chuyện","Nghỉ trong bóng râm, uống đủ nước, KHÔNG xuống nước","Cả nhóm"],
+ ["13:30 – 15:00","📸 Chụp ảnh, dạo hồ, chơi game","Đi nhóm ≥2 người, không vào sâu trong rừng, chú ý trơn trượt ven hồ","TV5 quản trò"],
+ ["15:00 – 15:45","🧹 Dọn dẹp, thu rác, dập than","Dập than bằng nước/đất cho nguội hẳn. Gom 100% rác mang về, trả lại hiện trạng","Cả nhóm"],
+ ["15:45 – 17:45","🌇 Chạy xe về Hà Nội","Về trước 18h tránh mưa giông chiều tối + trời tối đường đèo dốc","TV1 dẫn đoàn"],
+ ["17:45 – 18:00","🧾 Về điểm hẹn, tổng kết","Quyết toán quỹ, chia lại tiền thừa/thiếu","TV1"]
+];
+document.getElementById('timeline').innerHTML=sched.map(([t,h,d,w])=>
+ `<div class="tl-item reveal"><div class="tl-card"><span class="tl-time">${t}</span><h4>${h}</h4><small>${d}</small><span class="who">👤 ${w}</span></div></div>`).join('');
+
+// ---- Budget ----
+const budget=[
+ ["A · DI CHUYỂN 🛵",null],
+ ["Xăng xe máy (khứ hồi ~140km/xe)",65000,"3 xe",195000,"≈3L/xe · xăng ~21.500đ/L"],
+ ["Gửi xe tại hồ",10000,"3 xe",30000,"Gửi nhà dân gần hồ"],
+ ["B · ĐỒ ĂN 🍗",null],
+ ["Gà ướp sẵn nguyên con (nướng)",150000,"1 con",150000,"Mua sáng 13/6 · bảo quản thùng đá"],
+ ["Ba chỉ heo ướp nướng",140000,"0.8 kg",112000,"~175k/kg đã ướp"],
+ ["Xúc xích tươi",6000,"8 cái",48000,""],
+ ["Bánh mì",3000,"10 cái",30000,"Ăn kèm đồ nướng"],
+ ["Rau củ nướng + dưa chuột",30000,"1 phần",30000,"Ngô, khoai, dưa chuột"],
+ ["Dưa hấu",40000,"1 quả",40000,"~2,5kg"],
+ ["Snack · bim bim · bánh kẹo",35000,"1 phần",35000,""],
+ ["C · ĐỒ UỐNG 🧊",null],
+ ["Nước suối 500ml",4000,"12 chai",48000,"Tối thiểu 2 chai/người — nóng 33°C"],
+ ["Trà chanh / nước ngọt 1.5L",20000,"2 chai",40000,""],
+ ["Đá lạnh túi to",10000,"2 túi",20000,"Mua tại Vĩnh Yên cho đỡ tan"],
+ ["D · DỤNG CỤ 🔥",null],
+ ["Than hoa",20000,"2 kg",40000,""],
+ ["Vỉ nướng + giấy bạc + cồn mồi",35000,"1 bộ",35000,"Vỉ dùng 1 lần"],
+ ["Bạt picnic 2x3m",40000,"1 tấm",40000,"Dùng được nhiều lần"],
+ ["Đĩa giấy, cốc, đũa, giấy ăn",45000,"1 bộ",45000,""],
+ ["Túi rác to",10000,"1 cuộn",10000,"Cam kết mang rác về"]
+];
+let html=`<thead><tr><th>Khoản mục</th><th class="money">Đơn giá</th><th>SL</th><th class="money">Thành tiền</th><th>Ghi chú</th></tr></thead><tbody>`;
+let cat=0,total=0,catName='';
+const flush=()=>{if(catName)html+=`<tr class="subtotal"><td>Cộng ${catName.split(' ')[0]} ${catName.split(' ')[2]||''}</td><td></td><td></td><td class="money">${fmt(cat)}</td><td></td></tr>`};
+budget.forEach(r=>{
+ if(r[1]===null){flush();catName=r[0];cat=0;html+=`<tr class="cat"><td colspan="5">${r[0]}</td></tr>`}
+ else{cat+=r[3];total+=r[3];
+  html+=`<tr><td>${r[0]}</td><td class="money">${fmt(r[1])}</td><td>${r[2]}</td><td class="money">${fmt(r[3])}</td><td style="font-size:.78rem;color:var(--muted)">${r[4]}</td></tr>`}
+});
+flush();
+const dp=Math.round(total*0.1);
+html+=`<tr class="total-row"><td>TỔNG DỰ KIẾN</td><td></td><td></td><td class="money">${fmt(total)}</td><td></td></tr>
+<tr><td>Dự phòng phát sinh 10%</td><td></td><td></td><td class="money">${fmt(dp)}</td><td style="font-size:.78rem;color:var(--muted)">Vá xe, thuốc, thêm nước…</td></tr>
+<tr class="total-row"><td>TỔNG CỘNG (gồm dự phòng)</td><td></td><td></td><td class="money">${fmt(total+dp)}</td><td></td></tr>
+<tr class="total-row" style="opacity:.93"><td>CHIA ĐẦU NGƯỜI (5 người)</td><td></td><td></td><td class="money">${fmt(Math.round((total+dp)/5))}</td><td></td></tr></tbody>`;
+document.getElementById('budget').innerHTML=html;
+
+// ---- Checklist ----
+const checklist={
+ "🍱 Đồ ăn & uống — bảo quản thùng đá":[
+  ["Gà ướp + ba chỉ + xúc xích","TV2",0,"Bọc kín, để cùng đá, dùng trong 4h"],
+  ["Bánh mì, rau củ, dưa chuột, dưa hấu","TV2",0,"Rửa sạch từ nhà"],
+  ["Nước suối + nước ngọt + đá (12+2 chai · 2 túi)","TV3",0,"Đá mua tại Vĩnh Yên"],
+  ["Snack, bánh kẹo","TV3",0,""],
+  ["Gia vị: muối chấm, tương ớt, dầu ăn chai nhỏ","TV2",0,"Chiết sẵn từ nhà"]],
+ "🍳 Dụng cụ nấu & ăn uống":[
+  ["Vỉ nướng, than 2kg, cồn mồi, bật lửa","TV4",0,"Bật lửa mang 2 cái dự phòng"],
+  ["Dao, thớt nhỏ, kéo, găng tay nilon","TV4",0,""],
+  ["Đĩa, cốc, đũa giấy, giấy ăn, giấy bạc","TV4",0,""],
+  ["Thùng đá / túi giữ nhiệt","TV3",0,""],
+  ["Túi rác to","TV4",0,"BẮT BUỘC — mang rác về"]],
+ "⛺ Đồ trại & tiện ích":[
+  ["Bạt picnic 2x3m + tăng/ô che nắng","TV4",0,"Nắng 33°C cần che chắn"],
+  ["Loa bluetooth + 2 pin sạc dự phòng","TV3",1,"Sạc đầy từ tối 12/6"],
+  ["Bộ bài / board game nhỏ","TV3",1,""],
+  ["Giấy ướt, nước rửa tay khô","TV2",1,""]],
+ "⛑️ An toàn — y tế — thời tiết":[
+  ["Túi y tế: urgo, betadine, gạc, men tiêu hóa, oresol, panadol","TV5",0,"Oresol quan trọng khi nắng nóng"],
+  ["Kem chống nắng SPF50 + 5 mũ/nón","TV5",0,"Bôi lại mỗi 2h"],
+  ["Xịt chống côn trùng (muỗi, vắt)","TV5",0,"Ven hồ + bìa rừng nhiều muỗi"],
+  ["Áo mưa bộ × 5","Mỗi người",0,"Mưa ~59% — TV5 nhắc cả nhóm"],
+  ["Bộ vá xe nhanh + bơm mini + dầu nhớt","TV4",1,"Đường vào hồ xa tiệm sửa xe"],
+  ["Đèn pin / đèn đội đầu × 2","TV3",1,"Phòng về muộn trời tối"]],
+ "👤 Cá nhân — mỗi người tự chuẩn bị":[
+  ["Bằng lái + đăng ký xe + CCCD + tiền mặt ≥300k","Mỗi người",0,"Khu hồ không có ATM/QR"],
+  ["Mũ bảo hiểm chuẩn, khẩu trang, áo chống nắng","Mỗi người",0,""],
+  ["Quần áo thoáng + 1 bộ dự phòng, giày thể thao","Mỗi người",0,"Không đi dép trơn"],
+  ["Điện thoại sạc đầy + bản đồ offline","Mỗi người",0,"Khu hồ sóng yếu"]]
+};
+let cl='',idx=0;
+for(const[g,items]of Object.entries(checklist)){
+ cl+=`<div class="chk-group"><h3>${g}</h3>`;
+ items.forEach(([t,w,isNew,n])=>{cl+=`<div class="chk"><div class="box"></div><div><span class="txt">${t}</span>${n?`<small>${n}</small>`:''}</div><span class="meta${isNew?' new':''}">${w}${isNew?' · mới':''}</span></div>`;idx++});
+ cl+='</div>';
+}
+document.getElementById('checklist').innerHTML=cl;
+const totalItems=idx;
+document.querySelectorAll('.chk').forEach(c=>c.addEventListener('click',()=>{
+ c.classList.toggle('done');
+ c.querySelector('.box').textContent=c.classList.contains('done')?'✓':'';
+ const done=document.querySelectorAll('.chk.done').length;
+ const p=Math.round(done/totalItems*100);
+ const bar=document.getElementById('pbar');
+ bar.style.width=Math.max(p,4)+'%';
+ bar.textContent=p===100?'🎉 100% — Sẵn sàng lên đường!':p+'%';
+ if(p===0){bar.style.width='0%';bar.textContent=''}
+}));
+
+// ---- Risks ----
+const risks=[
+ ["🥵 Say nắng / sốc nhiệt — trưa 33,5°C",3,4,"TV5",0,"Tránh vận động 11–14h · đủ nước ≥2 chai/người · mũ + kem chống nắng · ngồi bóng râm","Đưa vào bóng râm, nới quần áo, chườm mát, uống oresol; nặng → trạm y tế xã"],
+ ["🌊 Đuối nước — hồ sâu, lòng hồ lạnh",2,5,"TV1",0,"Quy định cứng KHÔNG tắm hồ · không ngồi sát mép nước trơn · đi ven hồ theo nhóm ≥2","Hô hoán gọi người dân hỗ trợ; KHÔNG tự nhảy xuống cứu nếu không biết bơi cứu hộ; gọi 112/115"],
+ ["🛵 Tai nạn giao thông xe máy",2,5,"Cả nhóm",0,"Kiểm tra xe trước đi · mũ đạt chuẩn · 40–50km/h · đèo cuối 30km/h · không chở quá tải","Sơ cứu bằng túi y tế; gọi 115; báo người nhà; xe còn lại hỗ trợ"],
+ ["⛈️ Mưa giông bất chợt",3,3,"TV1",0,"Theo dõi dự báo trước & trong chuyến · áo mưa 100% thành viên · kịch bản D sheet thời tiết","Thu đồ nhanh, tránh xa mặt nước & cây cao, trú nhà dân, tạnh hẳn mới chạy xe"],
+ ["🔧 Hỏng xe / thủng lốp giữa đường",3,3,"TV4",1,"Bảo dưỡng trước 1–2 ngày · mang bộ vá nhanh + bơm · đổ đầy xăng tại Vĩnh Yên","Tự vá; không được thì dắt về tiệm Minh Quang/Hợp Châu; chia người sang xe khác"],
+ ["🤢 Ngộ độc thực phẩm",2,4,"TV2",1,"Thịt bảo quản thùng đá, dùng trong 4h · nướng chín kỹ · rửa tay trước ăn · che đậy đồ ăn","Men tiêu hóa/oresol trong túi y tế; nặng (nôn liên tục) → trạm y tế xã / BV Tam Đảo"],
+ ["🔥 Cháy lan từ bếp than",2,4,"TV4",0,"Nướng xa bạt/cỏ khô ≥3m, cuối hướng gió · chai nước cạnh bếp · không bỏ bếp không người trông","Dập bằng nước/đất/cát ngay; kiểm tra than nguội hẳn trước khi rời đi"],
+ ["🦟 Côn trùng đốt, rắn, vắt",3,2,"TV5",0,"Xịt côn trùng trước khi vào bãi · quần dài đi dạo bìa rừng · không lật đá/bụi rậm · giày kín","Rửa vết đốt, bôi thuốc; rắn cắn → cố định chi, KHÔNG rạch/hút, đưa viện ngay"],
+ ["🧭 Lạc đường, mất sóng điện thoại",3,2,"TV1",0,"Bản đồ offline · đi theo đoàn · hẹn điểm dừng chờ tại các ngã rẽ","Quay lại điểm dừng gần nhất đã hẹn; hỏi người dân; TV1 quyết định"],
+ ["🎒 Mất đồ, quên đồ",3,2,"TV4",0,"Checklist tick khi đóng đồ & khi rời hồ · đồ giá trị để 1 balo riêng có người trông","Kiểm đồ 15 phút trước khi rời bãi theo checklist; cử người trông đồ khi đi dạo"]
+];
+document.getElementById('risks').innerHTML=risks
+ .map(r=>({r,s:r[1]*r[2]}))
+ .sort((a,b)=>b.s-a.s)
+ .map(({r,s})=>{
+  const cls=s>=12?'red':s>=6?'yellow':'green';
+  return `<div class="risk ${cls} reveal">
+   <div class="risk-head"><span class="score">${s} điểm</span><b>${r[0]}</b>
+   <span class="who" style="margin-left:auto${r[4]?';background:#ddd6fe;color:#5b21b6':''}">👤 ${r[3]}${r[4]?' · mới':''}</span></div>
+   <details><summary>Phòng ngừa & ứng phó</summary>
+   <p>🛡️ <b>Phòng ngừa:</b> ${r[5]}</p><p>🚑 <b>Ứng phó:</b> ${r[6]}</p></details></div>`;
+ }).join('');
+
+observeReveals();
+</script>
+</body>
+</html>
